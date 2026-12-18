@@ -54,7 +54,12 @@ export function initMap() {
             icon: icons[ place.iconKey ],
             title: place.name
         } )
-        .bindTooltip( place.name, { permanent: true, direction: "top" } )
+        .bindTooltip( place.name, {
+             permanent: true,
+             direction: "top",
+             interactive: true,
+             bubblingMouseEvents: false
+            } )
         .on( 'click', function () {
             sidebar.setContent(
                 `<h2>${place.name}</h2><p>${place.info}</p>`
@@ -74,7 +79,12 @@ export function initMap() {
         const area = L.polygon( latlngs, {
             color: polygon.color,
         } )
-        .bindTooltip( polygon.name, { permanent: polygon.permanent, direction: polygon.direction } )
+        .bindTooltip( polygon.name, {
+                permanent: polygon.permanent,
+                direction: polygon.direction,
+                interactive: true,
+                bubblingMouseEvents: false
+            } )
         .on( 'click', function ( e ) {
             L.DomEvent.stopPropagation( e ); // Stop this click event activating the map.on( 'click' ) event further down
             sidebar.setContent(
