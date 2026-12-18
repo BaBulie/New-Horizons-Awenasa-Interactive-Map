@@ -159,7 +159,7 @@ export function initMap() {
             margin-top: 8px;
             color: #d4b44c;
             font: inherit;
-            cursor: pointer;
+            cursor: default;
 `;
 
 L.DomEvent.disableClickPropagation(uncheckAll);
