@@ -145,6 +145,32 @@ export function initMap() {
     // Add markers, polygons to map
     L.control.layers( baseMaps, overlayMaps, { collapsed: false, hideSingleBase: true } ).addTo( map );
 
+    // Uncheck All button
+    const panel = map.getContainer().querySelector('.leaflet-control-layers');
+    const uncheckAll = L.DomUtil.create('button', '', panel);
+    panel.prepend(uncheckAll);
+
+    uncheckAll.type = 'button';
+    uncheckAll.textContent = 'Uncheck all';
+    uncheckAll.style.cssText = `
+            background: none;
+            border: none;
+            padding: 0;
+            margin-top: 8px;
+            color: #d4b44c;
+            font: inherit;
+            cursor: pointer;
+`;
+
+L.DomEvent.disableClickPropagation(uncheckAll);
+
+uncheckAll.onclick = () => {
+    Object.values(overlayMaps).forEach(layer => {
+        if (layer && map.hasLayer(layer)) {
+            map.removeLayer(layer);
+        }
+    });
+};
     // Sidebar
     var sidebar = L.control.sidebar( 'sidebar', {
         position: 'left',
